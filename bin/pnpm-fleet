@@ -85,12 +85,21 @@ cmd_pin() {
   local new="${1:?usage: pnpm-fleet pin VERSION}"
   sed -i '' "s/^PINNED_PNPM=.*/PINNED_PNPM=$new/" "$CONF"
   echo "fleet pin -> $new"
+  local fails=0
   while IFS= read -r repo; do
     case "$(pm_field "$repo/package.json")" in
-      pnpm*) set_pm "$repo/package.json" "$new" && echo "updated $repo" ;;
+      pnpm*)
+        set_pm "$repo/package.json" "$new"
+        if pnpm -C "$repo" install --lockfile-only >/dev/null 2>&1; then
+          echo "updated $repo (lockfile regenerated)"
+        else
+          echo "updated $repo (lockfile regen FAILED - run 'pnpm -C $repo install' manually)" >&2
+          fails=$((fails+1))
+        fi
+        ;;
     esac
   done < <(repos "${2:-$ROOT/..}")
-  echo "run 'pnpm install' in each repo to regenerate lockfiles"
+  [ "$fails" -eq 0 ] || { echo "$fails repo(s) lockfile regen failed"; exit 1; }
 }
 
 cmd_audit() {
