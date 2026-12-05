@@ -9,3 +9,7 @@ at `$AGENT_CONFIG_HOME/skills/devartslab-pnpm-fleet/`). Do not copy it into this
 - `fleet.conf` holds the fleet-pinned pnpm version; `pnpm-fleet pin` bumps it everywhere.
 - `exceptions.list` is the only sanctioned escape hatch; audit flags anything else.
 - This repo dogfoods its own policy: `.npmrc` and `packageManager` are managed by the tool.
+
+## Verification
+
+- Full local check: `make check`
