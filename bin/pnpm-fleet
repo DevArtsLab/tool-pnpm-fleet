@@ -83,7 +83,7 @@ cmd_apply() {
 
 cmd_pin() {
   local new="${1:?usage: pnpm-fleet pin VERSION}"
-  sed -i '' "s/^PINNED_PNPM=.*/PINNED_PNPM=$new/" "$CONF"
+  sed "s/^PINNED_PNPM=.*/PINNED_PNPM=$new/" "$CONF" > "$CONF.tmp" && mv "$CONF.tmp" "$CONF"
   echo "fleet pin -> $new"
   local fails=0
   while IFS= read -r repo; do
