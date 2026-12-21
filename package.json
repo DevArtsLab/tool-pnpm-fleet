@@ -7,7 +7,7 @@
   "bin": {
     "pnpm-fleet": "bin/pnpm-fleet"
   },
-  "packageManager": "pnpm@12.18.0",
+  "packageManager": "pnpm@12.30.1",
   "engines": {
     "node": ">=18"
   },
