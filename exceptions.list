@@ -3,4 +3,4 @@
 platforms           pnpm 10 -> 12 major bump pending green build verification
 .next                Next.js build output directory, not a repo
 meetings-viewer      external remote (msrezaie) excluded from fleet ops per user
-virtual-universe-26  external remote (octodemo), no push access
+virtual-universe-26/universe-notes  external remote (octodemo), no push access
